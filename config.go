@@ -768,7 +768,7 @@ func (cfg *Config) obtainCertWithLock(ctx context.Context, log *zap.Logger, name
 
 			useCSR, err = cfg.csrForIssuer(ctx, issuer, name, privKey, csr)
 			if err != nil {
-				log.Error("preparing CSR for issuer", zap.String("issuer", issuer.IssuerKey()), zap.Error(err))
+				log.Error("preparing CSR for issuer", zap.String("issuer_key", issuer.IssuerKey()), zap.Error(err))
 				continue
 			}
 
@@ -1075,7 +1075,7 @@ func (cfg *Config) renewCert(ctx context.Context, name string, force, retry, int
 
 			useCSR, err = cfg.csrForIssuer(ctx, issuer, name, privateKey, csr)
 			if err != nil {
-				log.Error("preparing CSR for issuer", zap.String("issuer", issuer.IssuerKey()), zap.Error(err))
+				log.Error("preparing CSR for issuer", zap.String("issuer_key", issuer.IssuerKey()), zap.Error(err))
 				continue
 			}
 
